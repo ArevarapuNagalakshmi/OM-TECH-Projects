@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard • ApplicationStructure</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .modules {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        a.module-card {
+            padding: 20px;
+            width: 200px;
+            background: #3f51b5;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        a.module-card:hover {
+            background: #3546a3;
+        }
+        .logout {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .logout a {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+
+    <h1>Welcome to the Dashboard</h1>
+
+    <div class="modules">
+        <a href="/blog" class="module-card">Blog Module</a>
+        <a href="/pdf" class="module-card">PDF Summarizer</a>
+        <a href="/scraper" class="module-card">Google Scraper</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Home • ApplicationStructure</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        .navbar {
+            background: #3f51b5;
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: #fff;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .btn-primary {
+            background: #3f51b5;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #3647a2;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #3f51b5;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 2px solid #3f51b5;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #e7e8fc;
+        }
+
+        .features {
+            padding: 50px 40px;
+            background: #f0f1f7;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .feature-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background: #fff;
+            width: 260px;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: #3f51b5;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            background: #3f51b5;
+            color: white;
+            padding: 14px 0;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- React + ReactDOM + Babel -->
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+<script type="text/babel">
+    function Navbar() {
+        return (
+            <header className="navbar">
+                <div className="logo">ApplicationStructure</div>
+                <nav>
+                    <a href="/">Home</a>
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
+                </nav>
+            </header>
+        );
+    }
+
+    function Hero() {
+        return (
+            <section className="hero">
+                <h1>Welcome to ApplicationStructure</h1>
+                <p>Your all-in-one platform for Blogs, PDF Summaries &amp; Google Search Scraping.</p>
+                <div>
+                    <a href="/signup" className="btn-primary">Get Started</a>
+                    <a href="/login" className="btn-secondary">Login</a>
+                </div>
+            </section>
+        );
+    }
+
+    function Features() {
+        return (
+            <section className="features">
+                <h2>Features</h2>
+                <div className="feature-grid">
+                    <div className="feature-card">
+                        <h3>Blog Module</h3>
+                        <p>Create, view and manage blogs easily.</p>
+                    </div>
+                    <div className="feature-card">
+                        <h3>PDF Summarizer</h3>
+                        <p>Upload a PDF and automatically get a summary.</p>
+                    </div>
+                    <div className="feature-card">
+                        <h3>Google Scraper</h3>
+                        <p>Fetch Google search results and analyze them.</p>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
+    function Footer() {
+        return (
+            <footer>
+                © 2025 ApplicationStructure. All rights reserved.
+            </footer>
+        );
+    }
+
+    function App() {
+        return (
+            <>
+                <Navbar/>
+                <Hero/>
+                <Features/>
+                <Footer/>
+            </>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+</body>
+</html>

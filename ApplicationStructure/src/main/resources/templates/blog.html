@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Module</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f5f7;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        button {
+            background: #3f51b5;
+            padding: 10px 15px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+        }
+        .blog-item {
+            background: #eef;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Blog Module</h2>
+
+    <button onclick="loadBlogs()">Load Blogs</button>
+    <div id="blogList"></div>
+
+    <h3>Create Blog</h3>
+    <textarea id="blogContent" placeholder="Write something..."></textarea>
+    <button onclick="createBlog()">Submit</button>
+</div>
+
+<script>
+    function loadBlogs() {
+        fetch('/api/blog')
+            .then(res => res.json())
+            .then(data => {
+                const div = document.getElementById("blogList");
+                div.innerHTML = "";
+
+                data.blogs.forEach(b => {
+                    div.innerHTML += `<div class='blog-item'>
+                        <b>${b.title}</b><br>
+                        ${b.content}
+                    </div>`;
+                });
+            });
+    }
+
+    function createBlog() {
+        const content = document.getElementById("blogContent").value;
+
+        fetch('/api/blog', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({title: "User Blog", content})
+        })
+            .then(res => res.json())
+            .then(() => alert("Blog created!"));
+    }
+</script>
+
+</body>
+</html>
